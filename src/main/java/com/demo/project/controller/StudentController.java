@@ -6,10 +6,9 @@ import jakarta.servlet.ServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class StudentController {
@@ -17,21 +16,37 @@ public class StudentController {
     @Autowired
     private StudentService studentService;
 
-    @GetMapping("/student")
-    public ResponseEntity<Student> getStudent(){
-        Student s = new Student();
-        s.setId(101);
-        s.setName("RAM");
-        s.setCity("PUNE");
-
-        return new ResponseEntity<>(s ,HttpStatus.OK);
-    }
-
     @PostMapping("/addStudent")
     public ResponseEntity<Student> getStudent(@RequestBody Student student){
         Student studentRecevied = studentService.saveStudent(student);
         return new ResponseEntity<>(studentRecevied , HttpStatus.OK);
     }
+
+    @GetMapping("/allStudent")
+    public ResponseEntity<List<Student>> getAllStudent(){
+        List<Student> allStudent = studentService.getAllStudent();
+        return new ResponseEntity<>(allStudent , HttpStatus.OK);
+    }
+
+    @GetMapping("/getById/{id}")
+    public ResponseEntity<Student> getById(@PathVariable int id){
+     Student student = studentService.getById(id);
+     return new ResponseEntity<>(student , HttpStatus.FOUND);
+    }
+
+    @DeleteMapping("/deleteById/{id}")
+    public ResponseEntity<String> deleteById(@PathVariable int id){
+        String msg = studentService.deleteById(id);
+        return new ResponseEntity<>(msg, HttpStatus.OK);
+    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Student> updateStudent(@PathVariable int id, @RequestBody Student newStudent){
+        Student student = studentService.updateStudent(id , newStudent);
+        return new ResponseEntity<>(student , HttpStatus.OK);
+    }
+
+
 
 
 
