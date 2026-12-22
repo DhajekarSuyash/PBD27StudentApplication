@@ -1,13 +1,13 @@
 package com.demo.project.serviceImpl;
 
 import com.demo.project.entity.Student;
+import com.demo.project.exception.StudentNotFoundException;
 import com.demo.project.repository.StudentRepository;
 import com.demo.project.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
 @Service
 public class StudentServiceImpl implements StudentService
 {
@@ -29,7 +29,7 @@ public class StudentServiceImpl implements StudentService
     @Override
     public Student getById(int id) {
         Student s = studentRepository.findById(id)
-                .orElseThrow(() -> new NullPointerException("ID can not be null"));
+                .orElseThrow(() -> new StudentNotFoundException("Student not found with Id : " +id));
         return s;
     }
 
