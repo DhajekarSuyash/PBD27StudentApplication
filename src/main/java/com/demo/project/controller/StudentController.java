@@ -3,6 +3,7 @@ package com.demo.project.controller;
 import com.demo.project.entity.Student;
 import com.demo.project.service.StudentService;
 import jakarta.servlet.ServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@Slf4j
 public class StudentController {
 
     @Autowired
@@ -18,7 +20,9 @@ public class StudentController {
 
     @PostMapping("/addStudent")
     public ResponseEntity<Student> getStudent(@RequestBody Student student){
+        log.info("Request received for saving student");
         Student studentRecevied = studentService.saveStudent(student);
+        log.info("Student saved succesfully : " +studentRecevied.getId());
         return new ResponseEntity<>(studentRecevied , HttpStatus.OK);
     }
 

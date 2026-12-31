@@ -4,19 +4,32 @@ import com.demo.project.entity.Student;
 import com.demo.project.exception.StudentNotFoundException;
 import com.demo.project.repository.StudentRepository;
 import com.demo.project.service.StudentService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+@Slf4j
 @Service
 public class StudentServiceImpl implements StudentService
 {
     @Autowired
     private StudentRepository studentRepository;
 
+    @Value("${db.name}")
+    private String dbName;
+
     @Override
     public Student saveStudent(Student st) {
+        // 4 fields -> 3 field correct and 4th fild is not correct(dbName)
+
+    log.info("Student object received in serviceImpl with name : " +st.getName());
+        st.setDbName(dbName);
+
+
       Student student  =  studentRepository.save(st);
+      log.info("Student saved with id : " + student.getId());
         return student;
     }
 
