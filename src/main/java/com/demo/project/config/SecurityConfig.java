@@ -24,20 +24,20 @@ public class SecurityConfig {
     }
 
 
-    @Bean
-    public UserDetailsService userDetailsService(){
-
-        UserDetails user1 = User.builder()
-                .username("suyash")
-                .password(passwordEncoder().encode("suyash123"))
-                .build();
-        System.err.println(passwordEncoder().encode("suyash123"));
-        UserDetails user2 = User.builder()
-                .username("apple")
-                .password(passwordEncoder().encode("apple123"))
-                .build();
-        return new InMemoryUserDetailsManager(user1 ,user2);
-    }
+//    @Bean
+//    public UserDetailsService userDetailsService(){
+//
+//        UserDetails user1 = User.builder()
+//                .username("suyash")
+//                .password(passwordEncoder().encode("suyash123"))
+//                .build();
+//        System.err.println(passwordEncoder().encode("suyash123"));
+//        UserDetails user2 = User.builder()
+//                .username("apple")
+//                .password(passwordEncoder().encode("apple123"))
+//                .build();
+//        return new InMemoryUserDetailsManager(user1 ,user2);
+//    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http){
